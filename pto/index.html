@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a" id="themeColorMeta">
+<title>PTO Tracker · Goobs Apps</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+(function(){
+  const t = localStorage.getItem('goobs-pto-theme') || 'phone';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --text: #0f172a;
+  --muted: #526075;
+  --border: #d8e0ea;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --ex-bg: #f3e8ff;
+  --ex-border: #c084fc;
+  --ex-text: #581c87;
+  --fh-bg: #e0f2fe;
+  --fh-border: #38bdf8;
+  --fh-text: #0c4a6e;
+  --warn-bg: #fef3c7;
+  --warn-text: #92400e;
+  --danger: #dc2626;
+  --ok: #16a34a;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="phone"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1c2842;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #263552;
+    --accent: #3b82f6;
+    --ex-bg: #2e1065;
+    --ex-border: #9333ea;
+    --ex-text: #e9d5ff;
+    --fh-bg: #082f49;
+    --fh-border: #0284c7;
+    --fh-text: #bae6fd;
+    --warn-bg: #451a03;
+    --warn-text: #fde68a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #283548;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --accent: #38bdf8;
+  --accent-text: #0f172a;
+  --ex-bg: #2e1065;
+  --ex-border: #a855f7;
+  --ex-text: #f3e8ff;
+  --fh-bg: #0c4a6e;
+  --fh-border: #38bdf8;
+  --fh-text: #e0f2fe;
+  --warn-bg: #451a03;
+  --warn-text: #fde68a;
+}
+
+:root[data-theme="sand"] {
+  --bg: #f6f1e7;
+  --surface: #fcfaf5;
+  --surface-2: #ece4d5;
+  --text: #2c241b;
+  --muted: #6e5f4f;
+  --border: #d9cebc;
+  --accent: #b45309;
+  --accent-text: #ffffff;
+}
+
+:root[data-theme="rose"] {
+  --bg: #fdf2f4;
+  --surface: #ffffff;
+  --surface-2: #fce7eb;
+  --text: #3b1219;
+  --muted: #7c444f;
+  --border: #f3cfd6;
+  --accent: #be123c;
+  --accent-text: #ffffff;
+}
+
+:root[data-theme="halloween"] {
+  --bg: #140f1d;
+  --surface: #1f172c;
+  --surface-2: #2c203e;
+  --text: #fef3c7;
+  --muted: #c4b5fd;
+  --border: #4c1d95;
+  --accent: #f97316;
+  --accent-text: #140f1d;
+}
+
+:root[data-theme="christmas"] {
+  --bg: #f0fdf4;
+  --surface: #ffffff;
+  --surface-2: #dcfce7;
+  --text: #14532d;
+  --muted: #166534;
+  --border: #bbf7d0;
+  --accent: #dc2626;
+  --accent-text: #ffffff;
+}
+:root[data-theme="christmas"] header {
+  background: #15803d;
+  color: #ffffff;
+  border-bottom-color: #166534;
+}
+:root[data-theme="christmas"] .brand,
+:root[data-theme="christmas"] .shortcuts-hint { color: #ffffff; }
+
+:root[data-theme="fall"] {
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --surface-2: #ffedd5;
+  --text: #431407;
+  --muted: #9a3412;
+  --border: #fed7aa;
+  --accent: #c2410c;
+  --accent-text: #ffffff;
+}
+:root[data-theme="fall"] header {
+  background: #c2410c;
+  color: #ffffff;
+  border-bottom-color: #9a3412;
+}
+:root[data-theme="fall"] .brand,
+:root[data-theme="fall"] .shortcuts-hint { color: #ffffff; }
+
+.seasonal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+main { position: relative; z-index: 1; }
+
+@keyframes seasonalDrift {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.75; }
+  100% { transform: translateY(108vh) rotate(360deg); opacity: 0.2; }
+}
+.seasonal-particle {
+  position: absolute;
+  top: -8vh;
+  font-size: 16px;
+  user-select: none;
+  animation: seasonalDrift linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-layer { display: none !important; }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+}
+
+.header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.year-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 36px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.sync-badge[data-state="shared"] .sync-dot { background: var(--ok); }
+.sync-badge[data-state="error"] .sync-dot { background: var(--danger); }
+
+.desktop-nav { display: none; gap: 6px; }
+.desktop-add-btn { display: none; }
+.shortcuts-hint { display: none; font-size: 12px; color: var(--muted); }
+
+main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 16px calc(84px + env(safe-area-inset-bottom));
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.job-card.express { border-left: 5px solid var(--ex-border); }
+.job-card.fh { border-left: 5px solid var(--fh-border); }
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.job-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.job-badge.express { background: var(--ex-bg); color: var(--ex-text); border: 1px solid var(--ex-border); }
+.job-badge.fh { background: var(--fh-bg); color: var(--fh-text); border: 1px solid var(--fh-border); }
+
+.buckets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.bucket {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.bucket.floating-priority {
+  border: 1px dashed var(--accent);
+}
+.bucket-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bucket-val {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.bucket-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nudge-banner {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.projector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="date"], input[type="number"], input[type="text"], select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn.danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn.sm {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-bottom: 10px;
+}
+.entry-title { font-weight: 700; font-size: 15px; }
+.entry-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.pill.ex { background: var(--ex-bg); color: var(--ex-text); }
+.pill.fh { background: var(--fh-bg); color: var(--fh-text); }
+.pill.trip { background: var(--surface-2); color: var(--muted); }
+
+/* Mobile Bottom Nav & FAB */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 60px;
+  min-height: 44px;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-btn.active { color: var(--accent); }
+
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  z-index: 21;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  font-size: 28px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dialogs */
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0;
+  width: min(560px, calc(100vw - 24px));
+  max-height: 88dvh;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+.dlg-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+.dlg-body {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: calc(88dvh - 120px);
+}
+.dlg-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+.form-row input, .form-row select { width: 100%; }
+.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.job-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.job-box.ex { background: color-mix(in srgb, var(--ex-bg) 35%, var(--surface)); }
+.job-box.fh { background: color-mix(in srgb, var(--fh-bg) 35%, var(--surface)); }
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  z-index: 40;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.toast.show { display: flex; }
+
+/* Desktop & iPad Landscape (>= 1000px) */
+@media (min-width: 1000px) {
+  .bottom-nav, .fab { display: none !important; }
+  .desktop-nav { display: flex; }
+  .desktop-add-btn { display: inline-flex; }
+  .shortcuts-hint { display: inline-block; }
+  main { padding: 20px 24px 32px; }
+  .toast { bottom: 24px; }
+
+  .desktop-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .entries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 12px;
+  }
+  .entries-grid .entry-item { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div id="seasonalLayer" class="seasonal-layer" aria-hidden="true"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span>PTO Tracker</span>
+      <select id="yearSelect" class="year-select" aria-label="Tracking Year"></select>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Tabs">
+      <button class="btn secondary sm nav-tab active" data-tab="balances">1 · Balances</button>
+      <button class="btn secondary sm nav-tab" data-tab="entries">2 · Time Off</button>
+      <button class="btn secondary sm nav-tab" data-tab="trips">3 · Planner Trips</button>
+      <button class="btn secondary sm nav-tab" data-tab="settings">4 · Settings</button>
+    </nav>
+
+    <div class="header-actions">
+      <span class="shortcuts-hint">Keys: 1–4 Tabs · N New · / Search · Esc Close</span>
+      <button class="btn sm desktop-add-btn" id="desktopAddBtn">+ Log Time Off</button>
+      <button class="sync-badge" id="syncBadge" data-state="offline" title="Firebase Sync">
+        <span class="sync-dot"></span>
+        <span id="syncText">Sign in</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: BALANCES & PROJECTION -->
+  <section id="tab-balances" class="tab-panel active">
+    <div id="floatingNudge" class="nudge-banner" style="display:none;"></div>
+
+    <div class="card">
+      <div class="job-header">
+        <strong>Future Date Balance Projection</strong>
+        <button class="btn secondary sm" id="resetProjDateBtn">Reset to Year-End</button>
+      </div>
+      <div class="projector-bar">
+        <label for="projDateInput" style="font-size:13px;font-weight:600;color:var(--muted);">Show remaining balance as of:</label>
+        <input type="date" id="projDateInput">
+        <span id="projSummaryNote" style="font-size:13px;color:var(--muted);"></span>
+      </div>
+    </div>
+
+    <div class="desktop-grid-2">
+      <!-- EXPRESS CARD -->
+      <div class="card job-card express">
+        <div class="job-header">
+          <span class="job-badge express">Express Professionals</span>
+          <span id="exTotalHeader" style="font-weight:700;font-size:14px;"></span>
+        </div>
+        <div class="buckets-grid" id="exBuckets"></div>
+      </div>
+
+      <!-- FH CARD -->
+      <div class="card job-card fh">
+        <div class="job-header">
+          <span class="job-badge fh">First Horizon (FH)</span>
+          <span id="fhTotalHeader" style="font-weight:700;font-size:14px;"></span>
+        </div>
+        <div class="buckets-grid" id="fhBuckets"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="job-header">
+        <strong>Upcoming & Recent Time Off (<span id="yearLabelList"></span>)</strong>
+        <button class="btn secondary sm" data-jump="entries">View All</button>
+      </div>
+      <div id="dashboardRecentList" class="entries-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ALL TIME OFF ENTRIES -->
+  <section id="tab-entries" class="tab-panel">
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <input type="text" id="searchInput" placeholder="Search trip, date, or note (press /)..." style="flex:1;min-width:220px;">
+      <select id="filterJobSelect" style="min-width:140px;">
+        <option value="all">All Jobs</option>
+        <option value="express">Express Only</option>
+        <option value="fh">FH Only</option>
+      </select>
+    </div>
+    <div id="allEntriesList" class="entries-grid"></div>
+  </section>
+
+  <!-- TAB 3: PLANNER TRIPS (READ-ONLY) -->
+  <section id="tab-trips" class="tab-panel">
+    <div class="card">
+      <div class="job-header">
+        <strong>Planner Trips (Read-Only from Goobs Planner)</strong>
+        <button class="btn secondary sm" id="refreshTripsBtn">Refresh Trips</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+        Trips are pulled read-only from your Planner collection. Tap <strong>Log / Edit PTO</strong> on any trip to assign Express or FH hours, or override dates and hours anytime.
+      </p>
+      <div id="plannerTripsList" class="entries-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS & CARRYOVER -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="desktop-grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:16px;">Annual Allowances & Carryover (<span id="settingsYearLabel"></span>)</h3>
+        <div class="form-row">
+          <label for="exCarryoverInput">Express Starting Carryover Hours (Max 216 hrs / 27 days)</label>
+          <input type="number" id="exCarryoverInput" min="0" max="216" step="0.5" value="0">
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+            Express annual grant: 208 hrs PTO (26 days) + 16 hrs Floating (2 days) + Carryover (up to 216 hrs).
+          </div>
+        </div>
+        <div class="form-row">
+          <label>First Horizon (FH) Annual Grant (No Carryover)</label>
+          <div style="font-size:13px;color:var(--muted);background:var(--surface-2);padding:10px;border-radius:10px;">
+            160 hrs Vacation (20 days) · 8 hrs Floating (1 day) · 56 hrs Sick (7 days) — Total 224 hrs (28 days).
+          </div>
+        </div>
+        <button class="btn" id="saveCarryoverBtn">Save Carryover Balance</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:16px;">Appearance, Sync & Backup</h3>
+        <div class="form-row">
+          <label for="themeSelect">Theme (This Device Only)</label>
+          <select id="themeSelect">
+            <option value="phone">Phone (Match OS Light/Dark)</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="sand">Sand</option>
+            <option value="rose">Rose</option>
+            <option value="halloween">Halloween</option>
+            <option value="christmas">Christmas</option>
+            <option value="fall">Fall</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Firebase Cloud Sync (goobs-apps-aa819)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn secondary" id="openSyncModalBtn">Account & Sync Settings</button>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:16px;">
+          <label>Data Backup & Restore (JSON)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn secondary" id="backupBtn">Back Up JSON</button>
+            <button class="btn secondary" id="restoreBtn">Restore JSON</button>
+            <input type="file" id="restoreFileInput" accept=".json" style="display:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MOBILE BOTTOM NAV & FAB -->
+<nav class="bottom-nav" aria-label="Mobile Navigation">
+  <button class="nav-btn active" data-tab="balances"><span>📊</span><span>Balances</span></button>
+  <button class="nav-btn" data-tab="entries"><span>🗓️</span><span>Time Off</span></button>
+  <button class="nav-btn" data-tab="trips"><span>✈️</span><span>Trips</span></button>
+  <button class="nav-btn" data-tab="settings"><span>⚙️</span><span>Settings</span></button>
+</nav>
+<button class="fab" id="mobileFab" aria-label="Log Time Off">+</button>
+
+<!-- ADD / EDIT ENTRY DIALOG -->
+<dialog id="entryDialog">
+  <div class="dlg-head">
+    <span id="entryDlgTitle">Log Time Off</span>
+    <button class="btn secondary sm" id="closeEntryDlgBtn">✕</button>
+  </div>
+  <div class="dlg-body">
+    <input type="hidden" id="entryIdInput">
+    <input type="hidden" id="entryTripIdInput">
+
+    <div class="form-row">
+      <label for="entryTitleInput">Trip or Reason</label>
+      <input type="text" id="entryTitleInput" placeholder="e.g., Alaska Cruise, Doctor Appt, Personal Day" maxlength="100">
+    </div>
+
+    <div class="form-2col">
+      <div class="form-row">
+        <label for="entryStartInput">Start Date</label>
+        <input type="date" id="entryStartInput">
+      </div>
+      <div class="form-row">
+        <label for="entryEndInput">End Date</label>
+        <input type="date" id="entryEndInput">
+      </div>
+    </div>
+    <div style="margin:-6px 0 12px;display:flex;justify-content:space-between;align-items:center;">
+      <span id="weekdayCalcHint" style="font-size:12px;color:var(--muted);"></span>
+      <button type="button" class="btn secondary sm" id="autoFillHoursBtn">Auto-fill 8h / weekday</button>
+    </div>
+
+    <!-- EXPRESS SECTION -->
+    <div class="job-box ex">
+      <div class="check-row">
+        <label for="exUseCheck" style="margin:0;color:var(--ex-text);cursor:pointer;">Express Professionals</label>
+        <input type="checkbox" id="exUseCheck">
+      </div>
+      <div id="exFields" style="display:none;margin-top:10px;">
+        <div class="form-2col">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="exTypeSelect">Bucket</label>
+            <select id="exTypeSelect">
+              <option value="floating">Floating Day (Use First)</option>
+              <option value="pto">PTO (Vacation/Sick)</option>
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="exHoursInput">Hours (8h = 1 day)</label>
+            <input type="number" id="exHoursInput" min="0.5" max="400" step="0.5" value="8">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FH SECTION -->
+    <div class="job-box fh">
+      <div class="check-row">
+        <label for="fhUseCheck" style="margin:0;color:var(--fh-text);cursor:pointer;">First Horizon (FH)</label>
+        <input type="checkbox" id="fhUseCheck">
+      </div>
+      <div id="fhFields" style="display:none;margin-top:10px;">
+        <div class="form-2col">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="fhTypeSelect">Bucket</label>
+            <select id="fhTypeSelect">
+              <option value="floating">Floating Day (Use First)</option>
+              <option value="vacation">Vacation</option>
+              <option value="sick">Sick</option>
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="fhHoursInput">Hours (8h = 1 day)</label>
+            <input type="number" id="fhHoursInput" min="0.5" max="400" step="0.5" value="8">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="entryNoteInput">Notes (No sensitive internal details)</label>
+      <input type="text" id="entryNoteInput" placeholder="Optional note" maxlength="160">
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn danger sm" id="deleteEntryBtn" style="margin-right:auto;display:none;">Delete</button>
+    <button type="button" class="btn secondary" id="cancelEntryBtn">Cancel</button>
+    <button type="button" class="btn" id="saveEntryBtn">Save</button>
+  </div>
+</dialog>
+
+<!-- FIREBASE SYNC DIALOG -->
+<dialog id="syncDialog">
+  <div class="dlg-head">
+    <span>Firebase Sync Setup</span>
+    <button class="btn secondary sm" id="closeSyncDlgBtn">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      Paste your <strong>goobs-apps-aa819</strong> Firebase Web Config once per device (saved locally in browser storage). Sign in once—iCloud Keychain remembers your session so no password prompt is needed afterward.
+    </p>
+    <div class="form-row">
+      <label for="fbApiKeyInput">Firebase Web API Key</label>
+      <input type="text" id="fbApiKeyInput" placeholder="AIzaSy...">
+    </div>
+    <div id="authSignedOutBox">
+      <div class="form-row">
+        <label for="fbEmailInput">Email</label>
+        <input type="text" id="fbEmailInput" placeholder="glenn.armbruster@gmail.com">
+      </div>
+      <div class="form-row">
+        <label for="fbPassInput">Password</label>
+        <input type="password" id="fbPassInput" placeholder="Password">
+      </div>
+      <button class="btn" id="fbSignInBtn" style="width:100%;">Connect & Sign In</button>
+    </div>
+    <div id="authSignedInBox" style="display:none;">
+      <div style="padding:10px;background:var(--surface-2);border-radius:10px;margin-bottom:10px;font-size:13px;">
+        Signed in as <strong id="signedInEmail"></strong>
+      </div>
+      <button class="btn secondary" id="fbSignOutBtn">Sign Out</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn sm" style="display:none;">Undo</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const APP_ID = 'goobs-pto-tracker';
+const DB_NAME = 'goobs-pto-db';
+const DB_VERSION = 1;
+const COL_ENTRIES = 'ptoEntries';
+const COL_SETTINGS = 'ptoSettings';
+const COL_TRIPS = 'trips';
+
+const ALLOWANCES = {
+  express: { pto: 208, floating: 16, maxCarryover: 216 },
+  fh: { vacation: 160, floating: 8, sick: 56 }
+};
+
+let db = null;
+let fsDb = null;
+let fsAuth = null;
+let currentUser = null;
+let currentYear = new Date().getFullYear();
+let entries = [];
+let yearSettings = {};
+let plannerTrips = [];
+let lastUndo = null;
+let toastTimer = null;
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('entries')) d.createObjectStore('entries', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'year' });
+      if (!d.objectStoreNames.contains('tripsCache')) d.createObjectStore('tripsCache', { keyPath: 'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGetAll(store) {
+  return new Promise((resolve) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => resolve([]);
+  });
+}
+
+async function idbPut(store, item) {
+  return new Promise((resolve) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(item);
+    tx.oncomplete = () => resolve();
+  });
+}
+
+async function idbDelete(store, key) {
+  return new Promise((resolve) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
+    tx.oncomplete = () => resolve();
+  });
+}
+
+function fmtDaysHours(hours) {
+  const clean = Math.round(hours * 100) / 100;
+  const days = Math.round((clean / 8) * 100) / 100;
+  return `${days}d (${clean}h)`;
+}
+
+function fmtDateUS(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${m}/${d}/${y}`;
+}
+
+function countWeekdays(startIso, endIso) {
+  if (!startIso || !endIso) return 0;
+  const s = new Date(startIso + 'T12:00:00');
+  const e = new Date(endIso + 'T12:00:00');
+  if (e < s) return 0;
+  let count = 0;
+  const cur = new Date(s);
+  while (cur <= e) {
+    const day = cur.getDay();
+    if (day !== 0 && day !== 6) count++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return count;
+}
+
+function showToast(msg, undoFn = null) {
+  const el = document.getElementById('toast');
+  const msgEl = document.getElementById('toastMsg');
+  const btn = document.getElementById('toastUndoBtn');
+  msgEl.textContent = msg;
+  lastUndo = undoFn;
+  btn.style.display = undoFn ? 'inline-flex' : 'none';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+document.getElementById('toastUndoBtn').addEventListener('click', async () => {
+  if (lastUndo) {
+    await lastUndo();
+    lastUndo = null;
+  }
+  document.getElementById('toast').classList.remove('show');
+});
+
+function calculateBalances(year, asOfDateIso) {
+  const yrStr = String(year);
+  const ys = yearSettings[year] || { year, exCarryoverHours: 0 };
+  const exCarry = Math.min(ALLOWANCES.express.maxCarryover, Math.max(0, Number(ys.exCarryoverHours) || 0));
+
+  const bal = {
+    express: {
+      floatingTotal: ALLOWANCES.express.floating,
+      floatingUsed: 0,
+      ptoTotal: ALLOWANCES.express.pto + exCarry,
+      carryoverIncluded: exCarry,
+      ptoUsed: 0
+    },
+    fh: {
+      floatingTotal: ALLOWANCES.fh.floating,
+      floatingUsed: 0,
+      vacationTotal: ALLOWANCES.fh.vacation,
+      vacationUsed: 0,
+      sickTotal: ALLOWANCES.fh.sick,
+      sickUsed: 0
+    }
+  };
+
+  for (const item of entries) {
+    if (!item.startDate || !item.startDate.startsWith(yrStr)) continue;
+    if (asOfDateIso && item.startDate > asOfDateIso) continue;
+
+    if (item.express && item.express.used) {
+      const h = Number(item.express.hours) || 0;
+      if (item.express.type === 'floating') bal.express.floatingUsed += h;
+      else bal.express.ptoUsed += h;
+    }
+    if (item.fh && item.fh.used) {
+      const h = Number(item.fh.hours) || 0;
+      if (item.fh.type === 'floating') bal.fh.floatingUsed += h;
+      else if (item.fh.type === 'sick') bal.fh.sickUsed += h;
+      else bal.fh.vacationUsed += h;
+    }
+  }
+
+  bal.express.floatingRem = bal.express.floatingTotal - bal.express.floatingUsed;
+  bal.express.ptoRem = bal.express.ptoTotal - bal.express.ptoUsed;
+  bal.express.totalRem = bal.express.floatingRem + bal.express.ptoRem;
+
+  bal.fh.floatingRem = bal.fh.floatingTotal - bal.fh.floatingUsed;
+  bal.fh.vacationRem = bal.fh.vacationTotal - bal.fh.vacationUsed;
+  bal.fh.sickRem = bal.fh.sickTotal - bal.fh.sickUsed;
+  bal.fh.totalRem = bal.fh.floatingRem + bal.fh.vacationRem + bal.fh.sickRem;
+
+  return bal;
+}
+
+function renderAll() {
+  const projDate = document.getElementById('projDateInput').value || `${currentYear}-12-31`;
+  const bal = calculateBalances(currentYear, projDate);
+
+  document.getElementById('yearLabelList').textContent = currentYear;
+  document.getElementById('settingsYearLabel').textContent = currentYear;
+  document.getElementById('projSummaryNote').textContent = `Includes all logged time off on or before ${fmtDateUS(projDate)}`;
+
+  const nudges = [];
+  if (bal.express.floatingRem > 0) nudges.push(`Express: ${fmtDaysHours(bal.express.floatingRem)} Floating`);
+  if (bal.fh.floatingRem > 0) nudges.push(`FH: ${fmtDaysHours(bal.fh.floatingRem)} Floating`);
+  const nudgeEl = document.getElementById('floatingNudge');
+  if (nudges.length > 0) {
+    nudgeEl.style.display = 'flex';
+    nudgeEl.innerHTML = `<span>Use-it-or-lose-it Floating remaining: <strong>${nudges.join(' · ')}</strong> (not paid out on separation)</span>`;
+  } else {
+    nudgeEl.style.display = 'none';
+  }
+
+  document.getElementById('exTotalHeader').textContent = `Total Left: ${fmtDaysHours(bal.express.totalRem)}`;
+  document.getElementById('exBuckets').innerHTML = `
+    <div class="bucket floating-priority">
+      <div class="bucket-label"><span>Floating (Use 1st)</span></div>
+      <div class="bucket-val">${fmtDaysHours(bal.express.floatingRem)}</div>
+      <div class="bucket-sub">of ${fmtDaysHours(bal.express.floatingTotal)}</div>
+    </div>
+    <div class="bucket">
+      <div class="bucket-label"><span>PTO (Vac + Sick)</span></div>
+      <div class="bucket-val">${fmtDaysHours(bal.express.ptoRem)}</div>
+      <div class="bucket-sub">of ${fmtDaysHours(bal.express.ptoTotal)} (${bal.express.carryoverIncluded}h carry)</div>
+    </div>
+  `;
+
+  document.getElementById('fhTotalHeader').textContent = `Total Left: ${fmtDaysHours(bal.fh.totalRem)}`;
+  document.getElementById('fhBuckets').innerHTML = `
+    <div class="bucket floating-priority">
+      <div class="bucket-label"><span>Floating (Use 1st)</span></div>
+      <div class="bucket-val">${fmtDaysHours(bal.fh.floatingRem)}</div>
+      <div class="bucket-sub">of ${fmtDaysHours(bal.fh.floatingTotal)}</div>
+    </div>
+    <div class="bucket">
+      <div class="bucket-label"><span>Vacation</span></div>
+      <div class="bucket-val">${fmtDaysHours(bal.fh.vacationRem)}</div>
+      <div class="bucket-sub">of ${fmtDaysHours(bal.fh.vacationTotal)}</div>
+    </div>
+    <div class="bucket">
+      <div class="bucket-label"><span>Sick</span></div>
+      <div class="bucket-val">${fmtDaysHours(bal.fh.sickRem)}</div>
+      <div class="bucket-sub">of ${fmtDaysHours(bal.fh.sickTotal)}</div>
+    </div>
+  `;
+
+  const ys = yearSettings[currentYear] || { exCarryoverHours: 0 };
+  document.getElementById('exCarryoverInput').value = ys.exCarryoverHours || 0;
+
+  renderEntriesLists();
+  renderPlannerTrips();
+}
+
+function buildEntryCard(item) {
+  const div = document.createElement('div');
+  div.className = 'entry-item';
+
+  const left = document.createElement('div');
+  const title = document.createElement('div');
+  title.className = 'entry-title';
+  title.textContent = item.title || 'Time Off';
+
+  const meta = document.createElement('div');
+  meta.className = 'entry-meta';
+  const dateRange = item.endDate && item.endDate !== item.startDate
+    ? `${fmtDateUS(item.startDate)} – ${fmtDateUS(item.endDate)}`
+    : fmtDateUS(item.startDate);
+  meta.textContent = item.note ? `${dateRange} · ${item.note}` : dateRange;
+
+  const pills = document.createElement('div');
+  pills.className = 'pills';
+
+  if (item.express && item.express.used) {
+    const p = document.createElement('span');
+    p.className = 'pill ex';
+    const lbl = item.express.type === 'floating' ? 'Floating' : 'PTO';
+    p.textContent = `Express ${lbl}: ${fmtDaysHours(item.express.hours)}`;
+    pills.appendChild(p);
+  }
+  if (item.fh && item.fh.used) {
+    const p = document.createElement('span');
+    p.className = 'pill fh';
+    const lbl = item.fh.type === 'floating' ? 'Floating' : (item.fh.type === 'sick' ? 'Sick' : 'Vacation');
+    p.textContent = `FH ${lbl}: ${fmtDaysHours(item.fh.hours)}`;
+    pills.appendChild(p);
+  }
+  if (item.tripId) {
+    const p = document.createElement('span');
+    p.className = 'pill trip';
+    p.textContent = 'Linked to Planner Trip';
+    pills.appendChild(p);
+  }
+
+  left.append(title, meta, pills);
+
+  const editBtn = document.createElement('button');
+  editBtn.className = 'btn secondary sm';
+  editBtn.textContent = 'Edit';
+  editBtn.addEventListener('click', () => openEntryDialog(item));
+
+  div.append(left, editBtn);
+  return div;
+}
+
+function renderEntriesLists() {
+  const yrStr = String(currentYear);
+  const yearItems = entries
+    .filter(e => e.startDate && e.startDate.startsWith(yrStr))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+  const dashEl = document.getElementById('dashboardRecentList');
+  dashEl.innerHTML = '';
+  if (yearItems.length === 0) {
+    dashEl.innerHTML = '<div style="color:var(--muted);font-size:14px;">No time off logged for ' + currentYear + ' yet.</div>';
+  } else {
+    yearItems.slice(0, 6).forEach(it => dashEl.appendChild(buildEntryCard(it)));
+  }
+
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const jobF = document.getElementById('filterJobSelect').value;
+  const fullEl = document.getElementById('allEntriesList');
+  fullEl.innerHTML = '';
+
+  const filtered = yearItems.filter(it => {
+    if (jobF === 'express' && !(it.express && it.express.used)) return false;
+    if (jobF === 'fh' && !(it.fh && it.fh.used)) return false;
+    if (q) {
+      const hay = `${it.title} ${it.note || ''} ${it.startDate}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    fullEl.innerHTML = '<div class="card" style="color:var(--muted);">No matching time-off records.</div>';
+  } else {
+    filtered.forEach(it => fullEl.appendChild(buildEntryCard(it)));
+  }
+}
+
+function renderPlannerTrips() {
+  const listEl = document.getElementById('plannerTripsList');
+  listEl.innerHTML = '';
+  const yrStr = String(currentYear);
+  const trips = plannerTrips
+    .filter(t => !t.startDate || t.startDate.startsWith(yrStr) || (t.endDate && t.endDate.startsWith(yrStr)))
+    .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+
+  if (trips.length === 0) {
+    listEl.innerHTML = '<div style="color:var(--muted);font-size:14px;">No Planner trips found for ' + currentYear + '. Sign in to Firebase to sync trips from Goobs Planner, or log time off directly.</div>';
+    return;
+  }
+
+  trips.forEach(trip => {
+    const existing = entries.find(e => e.tripId === trip.id);
+    const div = document.createElement('div');
+    div.className = 'entry-item';
+
+    const left = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'entry-title';
+    title.textContent = trip.title || trip.name || 'Untitled Trip';
+
+    const meta = document.createElement('div');
+    meta.className = 'entry-meta';
+    const d1 = trip.startDate || trip.start || '';
+    const d2 = trip.endDate || trip.end || d1;
+    const wk = countWeekdays(d1, d2);
+    meta.textContent = `${fmtDateUS(d1)} – ${fmtDateUS(d2)} (${wk} weekday${wk === 1 ? '' : 's'} = ${wk * 8}h)`;
+
+    left.append(title, meta);
+
+    if (existing) {
+      const p = document.createElement('div');
+      p.className = 'pills';
+      const badge = document.createElement('span');
+      badge.className = 'pill trip';
+      badge.textContent = 'PTO Logged';
+      p.appendChild(badge);
+      left.appendChild(p);
+    }
+
+    const btn = document.createElement('button');
+    btn.className = existing ? 'btn secondary sm' : 'btn sm';
+    btn.textContent = existing ? 'Edit / Override PTO' : 'Assign PTO';
+    btn.addEventListener('click', () => {
+      if (existing) {
+        openEntryDialog(existing);
+      } else {
+        const hrs = Math.max(8, wk * 8);
+        openEntryDialog({
+          id: '',
+          tripId: trip.id,
+          title: trip.title || trip.name || 'Trip',
+          startDate: d1,
+          endDate: d2,
+          express: { used: true, type: 'floating', hours: hrs },
+          fh: { used: true, type: 'floating', hours: hrs },
+          note: ''
+        });
+      }
+    });
+
+    div.append(left, btn);
+    listEl.appendChild(div);
+  });
+}
+
+const entryDlg = document.getElementById('entryDialog');
+
+function updateWeekdayHint() {
+  const s = document.getElementById('entryStartInput').value;
+  const e = document.getElementById('entryEndInput').value || s;
+  const wk = countWeekdays(s, e);
+  document.getElementById('weekdayCalcHint').textContent = wk > 0 ? `${wk} weekday${wk === 1 ? '' : 's'} (${wk * 8} hrs)` : 'Weekend / single-day';
+}
+
+function openEntryDialog(item = null) {
+  const bal = calculateBalances(currentYear, `${currentYear}-12-31`);
+  document.getElementById('entryDlgTitle').textContent = item && item.id ? 'Edit Time Off' : 'Log Time Off';
+  document.getElementById('entryIdInput').value = (item && item.id) || '';
+  document.getElementById('entryTripIdInput').value = (item && item.tripId) || '';
+  document.getElementById('entryTitleInput').value = (item && item.title) || '';
+  const todayIso = new Date().toISOString().slice(0, 10);
+  document.getElementById('entryStartInput').value = (item && item.startDate) || todayIso;
+  document.getElementById('entryEndInput').value = (item && item.endDate) || (item && item.startDate) || todayIso;
+  document.getElementById('entryNoteInput').value = (item && item.note) || '';
+
+  const exUsed = item && item.express ? !!item.express.used : false;
+  document.getElementById('exUseCheck').checked = exUsed;
+  document.getElementById('exFields').style.display = exUsed ? 'block' : 'none';
+  document.getElementById('exTypeSelect').value = (item && item.express && item.express.type) || (bal.express.floatingRem > 0 ? 'floating' : 'pto');
+  document.getElementById('exHoursInput').value = (item && item.express && item.express.hours) || 8;
+
+  const fhUsed = item && item.fh ? !!item.fh.used : false;
+  document.getElementById('fhUseCheck').checked = fhUsed;
+  document.getElementById('fhFields').style.display = fhUsed ? 'block' : 'none';
+  document.getElementById('fhTypeSelect').value = (item && item.fh && item.fh.type) || (bal.fh.floatingRem > 0 ? 'floating' : 'vacation');
+  document.getElementById('fhHoursInput').value = (item && item.fh && item.fh.hours) || 8;
+
+  document.getElementById('deleteEntryBtn').style.display = item && item.id ? 'inline-flex' : 'none';
+  updateWeekdayHint();
+  entryDlg.showModal();
+}
+
+document.getElementById('exUseCheck').addEventListener('change', (e) => {
+  document.getElementById('exFields').style.display = e.target.checked ? 'block' : 'none';
+});
+document.getElementById('fhUseCheck').addEventListener('change', (e) => {
+  document.getElementById('fhFields').style.display = e.target.checked ? 'block' : 'none';
+});
+document.getElementById('entryStartInput').addEventListener('change', (e) => {
+  const endEl = document.getElementById('entryEndInput');
+  if (!endEl.value || endEl.value < e.target.value) endEl.value = e.target.value;
+  updateWeekdayHint();
+});
+document.getElementById('entryEndInput').addEventListener('change', updateWeekdayHint);
+
+document.getElementById('autoFillHoursBtn').addEventListener('click', () => {
+  const s = document.getElementById('entryStartInput').value;
+  const e = document.getElementById('entryEndInput').value || s;
+  const hrs = Math.max(8, countWeekdays(s, e) * 8);
+  document.getElementById('exHoursInput').value = hrs;
+  document.getElementById('fhHoursInput').value = hrs;
+});
+
+document.getElementById('saveEntryBtn').addEventListener('click', async () => {
+  const id = document.getElementById('entryIdInput').value || ('pto_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+  const title = document.getElementById('entryTitleInput').value.trim() || 'Time Off';
+  const startDate = document.getElementById('entryStartInput').value;
+  const endDate = document.getElementById('entryEndInput').value || startDate;
+  const exUsed = document.getElementById('exUseCheck').checked;
+  const fhUsed = document.getElementById('fhUseCheck').checked;
+
+  if (!startDate) return showToast('Please select a start date');
+  if (!exUsed && !fhUsed) return showToast('Select Express, FH, or both');
+
+  const prev = entries.find(x => x.id === id) ? JSON.parse(JSON.stringify(entries.find(x => x.id === id))) : null;
+
+  const record = {
+    id,
+    tripId: document.getElementById('entryTripIdInput').value || null,
+    title: title.slice(0, 100),
+    startDate,
+    endDate: endDate < startDate ? startDate : endDate,
+    express: {
+      used: exUsed,
+      type: document.getElementById('exTypeSelect').value,
+      hours: exUsed ? Math.max(0.5, Number(document.getElementById('exHoursInput').value) || 8) : 0
+    },
+    fh: {
+      used: fhUsed,
+      type: document.getElementById('fhTypeSelect').value,
+      hours: fhUsed ? Math.max(0.5, Number(document.getElementById('fhHoursInput').value) || 8) : 0
+    },
+    note: document.getElementById('entryNoteInput').value.trim().slice(0, 160),
+    updatedAt: Date.now()
+  };
+
+  await saveRecord(record);
+  entryDlg.close();
+  renderAll();
+
+  showToast(prev ? 'Updated time off' : 'Saved time off', async () => {
+    if (prev) await saveRecord(prev);
+    else await deleteRecord(record.id);
+    renderAll();
+  });
+});
+
+document.getElementById('deleteEntryBtn').addEventListener('click', async () => {
+  const id = document.getElementById('entryIdInput').value;
+  const prev = entries.find(x => x.id === id);
+  if (!prev) return;
+  await deleteRecord(id);
+  entryDlg.close();
+  renderAll();
+  showToast('Deleted time off', async () => {
+    await saveRecord(prev);
+    renderAll();
+  });
+});
+
+async function saveRecord(record) {
+  const idx = entries.findIndex(x => x.id === record.id);
+  if (idx >= 0) entries[idx] = record;
+  else entries.push(record);
+  await idbPut('entries', record);
+  if (fsDb && currentUser) {
+    await setDoc(doc(fsDb, COL_ENTRIES, record.id), record);
+  }
+}
+
+async function deleteRecord(id) {
+  entries = entries.filter(x => x.id !== id);
+  await idbDelete('entries', id);
+  if (fsDb && currentUser) {
+    await deleteDoc(doc(fsDb, COL_ENTRIES, id));
+  }
+}
+
+document.getElementById('saveCarryoverBtn').addEventListener('click', async () => {
+  const raw = Number(document.getElementById('exCarryoverInput').value) || 0;
+  const clamped = Math.min(ALLOWANCES.express.maxCarryover, Math.max(0, raw));
+  const setting = {
+    year: currentYear,
+    exCarryoverHours: clamped,
+    updatedAt: Date.now()
+  };
+  yearSettings[currentYear] = setting;
+  await idbPut('settings', setting);
+  if (fsDb && currentUser) {
+    await setDoc(doc(fsDb, COL_SETTINGS, String(currentYear)), setting);
+  }
+  renderAll();
+  showToast(`Saved ${clamped}h carryover for ${currentYear}`);
+});
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  document.querySelectorAll('.nav-tab, .nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabName);
+  });
+}
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll('[data-jump]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+});
+
+document.getElementById('mobileFab').addEventListener('click', () => openEntryDialog());
+document.getElementById('desktopAddBtn').addEventListener('click', () => openEntryDialog());
+document.getElementById('closeEntryDlgBtn').addEventListener('click', () => entryDlg.close());
+document.getElementById('cancelEntryBtn').addEventListener('click', () => entryDlg.close());
+
+document.getElementById('projDateInput').addEventListener('change', renderAll);
+document.getElementById('resetProjDateBtn').addEventListener('click', () => {
+  document.getElementById('projDateInput').value = `${currentYear}-12-31`;
+  renderAll();
+});
+
+document.getElementById('searchInput').addEventListener('input', renderEntriesLists);
+document.getElementById('filterJobSelect').addEventListener('change', renderEntriesLists);
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') {
+    if (e.key === 'Escape') e.target.blur();
+    return;
+  }
+  if (entryDlg.open || document.getElementById('syncDialog').open) return;
+  if (e.key === '1') switchTab('balances');
+  else if (e.key === '2') switchTab('entries');
+  else if (e.key === '3') switchTab('trips');
+  else if (e.key === '4') switchTab('settings');
+  else if (e.key.toLowerCase() === 'n') { e.preventDefault(); openEntryDialog(); }
+  else if (e.key === '/') {
+    e.preventDefault();
+    switchTab('entries');
+    document.getElementById('searchInput').focus();
+  }
+});
+
+const THEME_META_COLORS = {
+  light: '#ffffff',
+  dark: '#0f172a',
+  sand: '#fcfaf5',
+  rose: '#ffffff',
+  halloween: '#1f172c',
+  christmas: '#15803d',
+  fall: '#c2410c'
+};
+
+function applyTheme(t) {
+  localStorage.setItem('goobs-pto-theme', t);
+  document.documentElement.dataset.theme = t;
+  const meta = document.getElementById('themeColorMeta');
+  if (meta) {
+    if (t === 'phone') {
+      const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      meta.content = isDark ? '#131c31' : '#ffffff';
+    } else {
+      meta.content = THEME_META_COLORS[t] || '#0f172a';
+    }
+  }
+  const layer = document.getElementById('seasonalLayer');
+  if (layer) {
+    layer.innerHTML = '';
+    const glyphs = t === 'christmas' ? ['❄️', '✨', '🎄'] : (t === 'fall' ? ['🍂', '🍁'] : (t === 'halloween' ? ['🎃', '🦇'] : []));
+    if (glyphs.length > 0) {
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+        span.className = 'seasonal-particle';
+        span.textContent = glyphs[i % glyphs.length];
+        span.style.left = ((i * 7.3) % 96) + '%';
+        span.style.animationDuration = (11 + (i % 6) * 2.5) + 's';
+        span.style.animationDelay = (-i * 1.4) + 's';
+        layer.appendChild(span);
+      }
+    }
+  }
+}
+
+const themeSel = document.getElementById('themeSelect');
+const initialTheme = localStorage.getItem('goobs-pto-theme') || 'phone';
+themeSel.value = initialTheme;
+applyTheme(initialTheme);
+themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if ((localStorage.getItem('goobs-pto-theme') || 'phone') === 'phone') applyTheme('phone');
+  });
+}
+
+document.getElementById('backupBtn').addEventListener('click', () => {
+  const payload = {
+    appId: APP_ID,
+    exportedAt: new Date().toISOString(),
+    entries,
+    yearSettings
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `goobs-pto-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+});
+
+document.getElementById('restoreBtn').addEventListener('click', () => {
+  document.getElementById('restoreFileInput').click();
+});
+
+document.getElementById('restoreFileInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.appId !== APP_ID) {
+      alert('Wrong backup file: this file is not from PTO Tracker.');
+      return;
+    }
+    if (!confirm(`Restore ${data.entries?.length || 0} time-off records? Existing records with matching IDs will be updated.`)) return;
+    for (const item of (data.entries || [])) await saveRecord(item);
+    for (const yr of Object.keys(data.yearSettings || {})) {
+      const s = data.yearSettings[yr];
+      yearSettings[yr] = s;
+      await idbPut('settings', s);
+      if (fsDb && currentUser) await setDoc(doc(fsDb, COL_SETTINGS, String(yr)), s);
+    }
+    renderAll();
+    showToast('Backup restored');
+  } catch (err) {
+    alert('Could not read JSON backup file.');
+  }
+  e.target.value = '';
+});
+
+const syncDlg = document.getElementById('syncDialog');
+document.getElementById('syncBadge').addEventListener('click', () => syncDlg.showModal());
+document.getElementById('openSyncModalBtn').addEventListener('click', () => syncDlg.showModal());
+document.getElementById('closeSyncDlgBtn').addEventListener('click', () => syncDlg.close());
+
+function updateSyncUI(state, text) {
+  const b = document.getElementById('syncBadge');
+  b.dataset.state = state;
+  document.getElementById('syncText').textContent = text;
+}
+
+function initFirebaseIfConfigured() {
+  const apiKey = localStorage.getItem('goobs-pto-fb-apikey');
+  if (!apiKey) {
+    updateSyncUI('offline', 'Sign in');
+    return;
+  }
+  document.getElementById('fbApiKeyInput').value = apiKey;
+
+  try {
+    const app = initializeApp({
+      apiKey,
+      authDomain: "goobs-apps-aa819.firebaseapp.com",
+      projectId: "goobs-apps-aa819"
+    }, 'pto-app');
+    fsAuth = getAuth(app);
+    fsDb = getFirestore(app);
+
+    onAuthStateChanged(fsAuth, async (user) => {
+      currentUser = user;
+      if (user) {
+        updateSyncUI('shared', 'Shared');
+        document.getElementById('authSignedOutBox').style.display = 'none';
+        document.getElementById('authSignedInBox').style.display = 'block';
+        document.getElementById('signedInEmail').textContent = user.email;
+        attachCloudListeners();
+      } else {
+        updateSyncUI('offline', 'Sign in');
+        document.getElementById('authSignedOutBox').style.display = 'block';
+        document.getElementById('authSignedInBox').style.display = 'none';
+      }
+    });
+  } catch (err) {
+    updateSyncUI('error', 'Sync Error');
+  }
+}
+
+function attachCloudListeners() {
+  entries.forEach(async (localItem) => {
+    if (!localItem.synced) {
+      await setDoc(doc(fsDb, COL_ENTRIES, localItem.id), { ...localItem, updatedAt: localItem.updatedAt || 0 }, { merge: true });
+    }
+  });
+
+  onSnapshot(collection(fsDb, COL_ENTRIES), async (snap) => {
+    for (const change of snap.docChanges()) {
+      const data = change.doc.data();
+      if (change.type === 'removed') {
+        entries = entries.filter(x => x.id !== change.doc.id);
+        await idbDelete('entries', change.doc.id);
+      } else {
+        const local = entries.find(x => x.id === data.id);
+        if (!local || (data.updatedAt || 0) >= (local.updatedAt || 0)) {
+          data.synced = true;
+          const idx = entries.findIndex(x => x.id === data.id);
+          if (idx >= 0) entries[idx] = data;
+          else entries.push(data);
+          await idbPut('entries', data);
+        }
+      }
+    }
+    renderAll();
+  }, () => updateSyncUI('error', 'Access Denied'));
+
+  onSnapshot(collection(fsDb, COL_SETTINGS), async (snap) => {
+    for (const d of snap.docs) {
+      const data = d.data();
+      yearSettings[data.year] = data;
+      await idbPut('settings', data);
+    }
+    renderAll();
+  });
+
+  loadPlannerTripsReadOnly();
+}
+
+async function loadPlannerTripsReadOnly() {
+  if (!fsDb || !currentUser) return;
+  try {
+    const snap = await getDocs(collection(fsDb, COL_TRIPS));
+    plannerTrips = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    for (const t of plannerTrips) await idbPut('tripsCache', t);
+    renderPlannerTrips();
+  } catch (err) {}
+}
+
+document.getElementById('refreshTripsBtn').addEventListener('click', async () => {
+  await loadPlannerTripsReadOnly();
+  showToast('Refreshed Planner trips');
+});
+
+document.getElementById('fbSignInBtn').addEventListener('click', async () => {
+  const key = document.getElementById('fbApiKeyInput').value.trim();
+  const email = document.getElementById('fbEmailInput').value.trim();
+  const pass = document.getElementById('fbPassInput').value;
+  if (!key || !email || !pass) return alert('Enter API key, email, and password.');
+  localStorage.setItem('goobs-pto-fb-apikey', key);
+  if (!fsAuth) initFirebaseIfConfigured();
+  try {
+    await signInWithEmailAndPassword(fsAuth, email, pass);
+    syncDlg.close();
+    showToast('Connected to Firebase');
+  } catch (err) {
+    alert('Sign-in failed: ' + err.message);
+  }
+});
+
+document.getElementById('fbSignOutBtn').addEventListener('click', async () => {
+  if (fsAuth) await signOut(fsAuth);
+});
+
+async function boot() {
+  db = await openIDB();
+  entries = await idbGetAll('entries');
+  const savedSettings = await idbGetAll('settings');
+  savedSettings.forEach(s => { yearSettings[s.year] = s; });
+  plannerTrips = await idbGetAll('tripsCache');
+
+  const yrSel = document.getElementById('yearSelect');
+  [currentYear - 1, currentYear, currentYear + 1].forEach(y => {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    if (y === currentYear) opt.selected = true;
+    yrSel.appendChild(opt);
+  });
+
+  yrSel.addEventListener('change', (e) => {
+    currentYear = Number(e.target.value);
+    document.getElementById('projDateInput').value = `${currentYear}-12-31`;
+    renderAll();
+  });
+
+  document.getElementById('projDateInput').value = `${currentYear}-12-31`;
+  renderAll();
+  initFirebaseIfConfigured();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
