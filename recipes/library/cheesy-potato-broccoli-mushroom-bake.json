@@ -2,19 +2,24 @@
   "format": "goobs-recipe",
   "version": 1,
   "id": "cheesy-potato-broccoli-mushroom-bake",
-  "title": "Cheesy Potato-Broccoli-Mushroom Bake",
-  "description": "Baby potatoes, broccoli and raw mushrooms under a smooth half-and-half and cream cheese sauce, assembled early in the day and baked bubbly at 425°F.",
+  "title": "Cheesy Potato, Broccoli, and Mushroom Bake",
+  "description": "Make-ahead casserole of tender baby potatoes, crisp-tender fresh broccoli, and sliced mushrooms baked in a smooth cream cheese and cheddar sauce.",
   "category": "Sides",
   "tags": [
     "make-ahead",
-    "vegetarian"
+    "cheese-sauce",
+    "vegetable-side",
+    "leftover-friendly"
   ],
   "servings": 5,
   "servingsLabel": "servings",
-  "prepMin": 25,
+  "prepMin": 15,
   "cookMin": 30,
   "equipment": [
-    "Baking dish"
+    "Microwave-safe bowls",
+    "Small saucepan",
+    "Baking dish",
+    "Anova Precision Oven or Samsung oven"
   ],
   "ingredients": [
     {
@@ -22,8 +27,7 @@
       "qty": 1,
       "qtyMax": 1.5,
       "unit": "lb",
-      "name": "baby potatoes",
-      "note": "halved or quartered",
+      "name": "baby potatoes, halved or quartered",
       "group": "Veggies"
     },
     {
@@ -31,7 +35,7 @@
       "qty": 2,
       "qtyMax": 3,
       "unit": "cup",
-      "name": "broccoli florets",
+      "name": "fresh broccoli florets",
       "group": "Veggies"
     },
     {
@@ -39,12 +43,11 @@
       "qty": 1,
       "qtyMax": 2,
       "unit": "cup",
-      "name": "mushrooms",
-      "note": "halved or sliced, left raw",
+      "name": "fresh mushrooms, halved or sliced",
       "group": "Veggies"
     },
     {
-      "id": "halfhalf",
+      "id": "halfandhalf",
       "qty": 0.5,
       "unit": "cup",
       "name": "half-and-half",
@@ -62,8 +65,8 @@
       "id": "velveeta",
       "qty": 1,
       "unit": "slice",
-      "name": "Velveeta",
-      "note": "optional, for melt factor",
+      "name": "Velveeta cheese",
+      "note": "optional, for extra smooth melt",
       "group": "Cheese Sauce"
     },
     {
@@ -71,19 +74,18 @@
       "qty": 0.5,
       "qtyMax": 1,
       "unit": "cup",
-      "name": "shredded cheese",
-      "note": "your choice",
+      "name": "shredded cheddar or preferred melting cheese",
       "group": "Cheese Sauce"
     },
     {
-      "id": "grangarlic",
+      "id": "garlicgranules",
       "qty": 0.5,
       "unit": "tsp",
       "name": "granulated garlic",
       "group": "Cheese Sauce"
     },
     {
-      "id": "granonion",
+      "id": "oniongranules",
       "qty": 0.5,
       "unit": "tsp",
       "name": "granulated onion",
@@ -91,137 +93,44 @@
     },
     {
       "id": "salt",
+      "unit": "pinch",
       "name": "kosher salt",
       "note": "to taste",
       "group": "Cheese Sauce"
     },
     {
       "id": "pepper",
+      "unit": "pinch",
       "name": "black pepper",
       "note": "to taste",
       "group": "Cheese Sauce"
     },
     {
       "id": "paprika",
-      "name": "smoked paprika or a pinch of your favorite BBQ rub",
+      "unit": "pinch",
+      "name": "smoked paprika or BBQ rub",
       "note": "optional",
       "group": "Cheese Sauce"
     }
   ],
   "steps": [
     {
-      "title": "Cook potatoes",
-      "text": "Microwave {potatoes} for 5 to 6 minutes until just tender."
+      "title": "Par-cook potatoes and broccoli",
+      "text": "Microwave {potatoes} for 5 to 6 minutes until just tender. Microwave or steam {broccoli} for 2 minutes to soften slightly, keeping {mushrooms} raw. Combine all veggies in a baking dish."
     },
     {
-      "title": "Soften broccoli",
-      "text": "Microwave or steam {broccoli} for 2 minutes to soften slightly."
+      "title": "Make the cheese sauce",
+      "text": "Warm {halfandhalf} in a small pot over low heat. Whisk in {creamcheese} until smooth, then melt in {velveeta} if using and {cheese}. Season with {garlicgranules}, {oniongranules}, {salt}, {pepper}, and {paprika}."
     },
     {
-      "title": "Assemble veggies",
-      "text": "Add the potatoes, broccoli and raw {mushrooms} to a baking dish."
+      "title": "Assemble and chill ahead",
+      "text": "Let the sauce cool slightly, pour evenly over the vegetables, and cover and refrigerate until ready to bake."
     },
     {
-      "title": "Start sauce",
-      "text": "Warm {halfhalf} in a small pot over low heat."
-    },
-    {
-      "text": "Whisk in {creamcheese} until smooth.",
-      "title": "Whisk in the cream cheese"
-    },
-    {
-      "text": "Add {velveeta} and stir until fully melted.",
-      "title": "Melt the American cheese"
-    },
-    {
-      "text": "Add {cheese} and stir until smooth.",
-      "title": "Finish the cheese sauce"
-    },
-    {
-      "title": "Season",
-      "text": "Season the sauce with {grangarlic}, {granonion}, {salt}, {pepper} and optional {paprika}."
-    },
-    {
-      "title": "Check texture",
-      "text": "The sauce should be pourable but slightly thick. Add a splash more half-and-half if it is too thick."
-    },
-    {
-      "title": "Chill ahead",
-      "text": "Let the sauce cool slightly, pour it over the veggies, cover, and refrigerate until ready to bake."
-    },
-    {
-      "title": "Bake",
-      "text": "Uncover the dish and bake at 425°F for 25 to 30 minutes until bubbling and lightly browned."
-    },
-    {
-      "text": "Optional: broil for 1 to 2 minutes for extra color.",
-      "title": "Brown the top"
+      "title": "Bake until bubbling",
+      "text": "Uncover and bake at 425 degrees F for 25 to 30 minutes until bubbling and lightly browned, broiling 1 to 2 minutes at the end if desired."
     }
   ],
-  "notes": "Everything except the bake can be done early in the day. The potatoes and broccoli are only partly cooked so they finish in the oven without going mushy. Estimated nutrition per serving (1/5 of recipe): 227 kcal, 9.1 g protein, 25.6 g total carbohydrate, 10.2 g fat, 3.7 g fiber, 168 mg sodium. Based on the measured ingredients; brands and optional additions can change these values.",
-  "source": "Glenn",
-  "preferredMethod": "Baking dish",
-  "methods": [
-    {
-      "label": "Anova Precision Oven Gen 1",
-      "cookMin": 30,
-      "equipment": [
-        "Anova Precision Oven Gen 1"
-      ],
-      "steps": [
-        {
-          "title": "Set the APO",
-          "text": "Install the bottom drip pan. Preheat to 425°F on convection, Sous Vide OFF, rear element only, 0% steam, probe off. Use the same size pan as the preferred recipe. Start checking 3–5 minutes before the listed oven time."
-        },
-        {
-          "title": "Cook potatoes",
-          "text": "Microwave {potatoes} for 5 to 6 minutes until just tender."
-        },
-        {
-          "title": "Soften broccoli",
-          "text": "Microwave or steam {broccoli} for 2 minutes to soften slightly."
-        },
-        {
-          "title": "Assemble veggies",
-          "text": "Add the potatoes, broccoli and raw {mushrooms} to a baking dish."
-        },
-        {
-          "title": "Start sauce",
-          "text": "Warm {halfhalf} in a small pot over low heat."
-        },
-        {
-          "text": "Whisk in {creamcheese} until smooth.",
-          "title": "Whisk in the cream cheese"
-        },
-        {
-          "text": "Add {velveeta} and stir until fully melted.",
-          "title": "Melt the American cheese"
-        },
-        {
-          "text": "Add {cheese} and stir until smooth.",
-          "title": "Finish the cheese sauce"
-        },
-        {
-          "title": "Season",
-          "text": "Season the sauce with {grangarlic}, {granonion}, {salt}, {pepper} and optional {paprika}."
-        },
-        {
-          "title": "Check texture",
-          "text": "The sauce should be pourable but slightly thick. Add a splash more half-and-half if it is too thick."
-        },
-        {
-          "title": "Chill ahead",
-          "text": "Let the sauce cool slightly, pour it over the veggies, cover, and refrigerate until ready to bake."
-        },
-        {
-          "title": "Bake",
-          "text": "Uncover the dish and bake at 425°F for 25 to 30 minutes until bubbling and lightly browned."
-        },
-        {
-          "text": "Optional: broil for 1 to 2 minutes for extra color.",
-          "title": "Brown the top"
-        }
-      ]
-    }
-  ]
+  "notes": "Designed to be prepped earlier in the day and baked at 4:45 PM for dinner.",
+  "source": "Glenn"
 }

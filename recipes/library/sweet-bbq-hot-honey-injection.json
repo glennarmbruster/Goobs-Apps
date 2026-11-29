@@ -1,0 +1,75 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "sweet-bbq-hot-honey-injection",
+  "title": "Sweet BBQ Injection (Hot Honey Version)",
+  "description": "Chicken broth injection sweetened with hot honey and seasoned with BBQ rub, garlic, and onion.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "injection",
+    "bbq",
+    "hot-honey",
+    "for-poultry",
+    "for-pork",
+    "traeger"
+  ],
+  "servings": 4,
+  "servingsLabel": "1/4-cup portions",
+  "prepMin": 5,
+  "cookMin": 3,
+  "equipment": [
+    "Small saucepan",
+    "Small whisk",
+    "Meat injector"
+  ],
+  "ingredients": [
+    {
+      "id": "broth",
+      "qty": 1,
+      "unit": "cup",
+      "name": "low-sodium chicken broth"
+    },
+    {
+      "id": "hothoney",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "hot honey"
+    },
+    {
+      "id": "bbqrub",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "BBQ rub"
+    },
+    {
+      "id": "garlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "onion",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "finely ground black pepper"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Dissolve honey and spices",
+      "text": "Warm {broth} gently in a small saucepan over low heat and whisk in {hothoney}, {bbqrub}, {garlic}, {onion}, and {pepper} until the honey dissolves completely."
+    },
+    {
+      "title": "Cool slightly and inject",
+      "text": "Let cool until warm to the touch, whisk again, and inject evenly into meat before cooking."
+    }
+  ],
+  "notes": "Use finely ground BBQ rub so the injector needle does not clog.",
+  "source": "Glenn"
+}

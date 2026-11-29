@@ -2,29 +2,32 @@
   "format": "goobs-recipe",
   "version": 1,
   "id": "marry-me-chicken",
-  "title": "Smooth Marry Me Chicken",
-  "description": "Sliced sous vide chicken breasts and farfalle in an extra-saucy, blended sun-dried tomato, cream and parmesan sauce.",
+  "title": "Smooth Marry Me Chicken with Roasted Broccoli",
+  "description": "Extra-saucy blended sun-dried tomato and Parmesan cream sauce tossed with sliced sous vide chicken breasts and farfalle alongside APO roasted broccoli.",
   "category": "Main dish",
   "tags": [
-    "make-ahead",
+    "chicken-breast",
+    "apo",
     "extra-sauce",
-    "leftovers"
+    "leftover-friendly",
+    "cream-sauce"
   ],
   "servings": 5,
   "servingsLabel": "servings",
-  "prepMin": 20,
-  "cookMin": 30,
+  "prepMin": 15,
+  "cookMin": 25,
   "equipment": [
-    "Large skillet",
-    "Immersion blender",
-    "Large pot"
+    "Large pot",
+    "Sheet pan",
+    "Anova Precision Oven",
+    "Immersion blender and measuring cup",
+    "12-inch HexClad skillet"
   ],
   "ingredients": [
     {
       "id": "chicken",
       "qty": 3,
-      "name": "cooked sous vide chicken breasts",
-      "note": "sliced",
+      "name": "cooked sous vide chicken breasts, sliced",
       "group": "Chicken"
     },
     {
@@ -32,13 +35,7 @@
       "qty": 10,
       "qtyMax": 12,
       "unit": "oz",
-      "name": "farfalle",
-      "group": "Pasta"
-    },
-    {
-      "id": "pastasalt",
-      "name": "kosher salt",
-      "note": "for the pasta water",
+      "name": "farfalle (bow tie pasta)",
       "group": "Pasta"
     },
     {
@@ -52,23 +49,22 @@
       "id": "tomatooil",
       "qty": 2,
       "unit": "tbsp",
-      "name": "oil from the sun-dried tomato jar",
+      "name": "oil from sun-dried tomato jar",
       "group": "Sauce"
     },
     {
       "id": "garlic",
       "qty": 5,
       "unit": "clove",
-      "name": "fresh garlic",
-      "note": "minced, or 2 1/2 tsp jarred minced garlic",
+      "name": "fresh garlic cloves, minced",
+      "note": "or 2 1/2 tsp jarred minced garlic",
       "group": "Sauce"
     },
     {
-      "id": "tomatoes",
+      "id": "sundriedtomatoes",
       "qty": 0.75,
       "unit": "cup",
-      "name": "sun-dried tomatoes packed in oil",
-      "note": "drained",
+      "name": "sun-dried tomatoes packed in oil, drained",
       "group": "Sauce"
     },
     {
@@ -76,7 +72,7 @@
       "qty": 0.25,
       "unit": "cup",
       "name": "low-sodium chicken broth",
-      "note": "for blending the tomatoes",
+      "note": "for blending tomatoes",
       "group": "Sauce"
     },
     {
@@ -97,7 +93,7 @@
       "id": "parmesan",
       "qty": 1.25,
       "unit": "cup",
-      "name": "freshly grated parmesan",
+      "name": "freshly grated Parmesan cheese",
       "group": "Sauce"
     },
     {
@@ -126,142 +122,72 @@
       "qty": 0.5,
       "unit": "tsp",
       "name": "kosher salt",
-      "note": "adjust to taste",
       "group": "Sauce"
     },
     {
       "id": "blackgarlic",
       "qty": 0.5,
       "unit": "tsp",
-      "name": "black garlic purée",
+      "name": "black garlic puree",
       "note": "optional",
       "group": "Sauce"
+    },
+    {
+      "id": "broccoli",
+      "qty": 1.5,
+      "qtyMax": 2,
+      "unit": "lb",
+      "name": "fresh broccoli florets",
+      "group": "Roasted Broccoli"
+    },
+    {
+      "id": "broccolioil",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "olive oil",
+      "group": "Roasted Broccoli"
+    },
+    {
+      "id": "broccolisalt",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "kosher salt",
+      "group": "Roasted Broccoli"
+    },
+    {
+      "id": "broccolipepper",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "black pepper",
+      "group": "Roasted Broccoli"
     }
   ],
   "steps": [
     {
-      "title": "Boil water",
-      "text": "Bring a large pot of water to a boil and salt it with {pastasalt}."
+      "title": "Cook the pasta",
+      "text": "Bring a large pot of salted water to a boil and cook {pasta} until al dente according to package directions. Reserve 1/2 cup pasta water, then drain and set aside."
     },
     {
-      "title": "Cook pasta",
-      "text": "Cook {pasta} until al dente. Reserve 1/2 cup of the pasta water, then drain and set aside."
+      "title": "Roast the broccoli in APO",
+      "text": "Toss {broccoli} with {broccolioil}, {broccolisalt}, and {broccolipepper} on a sheet pan. Roast in the Anova Precision Oven at 425 degrees F with rear fan high and 0 percent steam for 15 to 20 minutes until lightly browned with crispy edges."
     },
     {
-      "title": "Blend tomatoes",
-      "text": "In a measuring cup, blend {tomatoes} and {blendbroth} with an immersion blender until mostly smooth. Small bits are fine."
+      "title": "Blend the sun-dried tomatoes",
+      "text": "Combine {sundriedtomatoes} and {blendbroth} in a measuring cup and blend with an immersion blender until mostly smooth."
     },
     {
-      "title": "Melt fats",
-      "text": "In a large skillet over medium heat, melt {butter} with {tomatooil}."
+      "title": "Build the cream sauce",
+      "text": "Melt {butter} and {tomatooil} in a large HexClad skillet over medium heat. Add {garlic} and cook 30 seconds. Stir in the blended tomato mixture, {italian}, and {paprika} for 1 minute, then add {broth} and simmer 3 to 4 minutes."
     },
     {
-      "title": "Garlic",
-      "text": "Add {garlic} and cook for 30 seconds."
+      "title": "Finish sauce with cream and cheese",
+      "text": "Pour in {cream} and bring to a gentle simmer. Whisk in {parmesan}, {pepper}, {salt}, and {blackgarlic} if using, and simmer gently 3 to 5 minutes until slightly thickened."
     },
     {
-      "title": "Tomato base",
-      "text": "Add the blended tomato mixture, {italian} and {paprika}. Cook for 1 minute, stirring frequently."
-    },
-    {
-      "title": "Broth",
-      "text": "Add {broth} and simmer for 3 to 4 minutes."
-    },
-    {
-      "title": "Cream",
-      "text": "Add {cream} and bring to a gentle simmer."
-    },
-    {
-      "title": "Cheese and seasoning",
-      "text": "Stir in {parmesan}, {pepper}, {salt} and {blackgarlic}."
-    },
-    {
-      "title": "Thicken",
-      "text": "Simmer gently for 3 to 5 minutes until slightly thickened."
-    },
-    {
-      "title": "Add chicken",
-      "text": "Add {chicken} and stir gently. Cook for 3 to 5 minutes until warmed through. Do not overcook, since the chicken is already fully cooked."
-    },
-    {
-      "title": "Combine",
-      "text": "Add the cooked pasta to the sauce and toss until coated. Loosen with a little of the reserved pasta water if needed."
-    },
-    {
-      "title": "Serve",
-      "text": "Serve the pasta with roasted broccoli on the side, plus extra grated parmesan and cracked black pepper if you like."
+      "title": "Warm chicken and toss with pasta",
+      "text": "Gently stir {chicken} into the sauce for 3 to 5 minutes just until warmed through. Fold in the cooked pasta until coated, loosening with reserved pasta water if needed, and serve alongside the roasted broccoli."
     }
   ],
-  "notes": "Extra saucy version for 3 sous vide chicken breasts. For a little heat add 1/4 to 1/2 tsp red pepper flakes. A spoonful of Better Than Bouillon chicken base deepens the sauce. Rotini or penne work equally well. Leftovers reheat very well the next day with a splash of milk or cream. Pairs with APO Roasted Broccoli. Estimated nutrition per serving (1/5 of recipe): 881 kcal, 50.7 g protein, 57.3 g total carbohydrate, 49.7 g fat, 3.3 g fiber, 799 mg sodium. Based on the measured ingredients; brands and optional additions can change these values.",
-  "source": "Glenn",
-  "preferredMethod": "Large skillet",
-  "methods": [
-    {
-      "label": "Enamel Dutch oven",
-      "cookMin": 30,
-      "equipment": [
-        "Enamel Dutch oven",
-        "Immersion blender",
-        "Large pot"
-      ],
-      "steps": [
-        {
-          "title": "Set up the cooking vessel",
-          "text": "Start the enamel Dutch oven over medium-low heat for 2–3 minutes; use the lid for covered steps. Reduce heat once liquids simmer and stir across the heavy base."
-        },
-        {
-          "title": "Boil water",
-          "text": "Bring a large pot of water to a boil and salt it with {pastasalt}."
-        },
-        {
-          "title": "Cook pasta",
-          "text": "Cook {pasta} until al dente. Reserve 1/2 cup of the pasta water, then drain and set aside."
-        },
-        {
-          "title": "Blend tomatoes",
-          "text": "In a measuring cup, blend {tomatoes} and {blendbroth} with an immersion blender until mostly smooth. Small bits are fine."
-        },
-        {
-          "title": "Melt fats",
-          "text": "In the Enamel Dutch oven over medium heat, melt {butter} with {tomatooil}."
-        },
-        {
-          "title": "Garlic",
-          "text": "Add {garlic} and cook for 30 seconds."
-        },
-        {
-          "title": "Tomato base",
-          "text": "Add the blended tomato mixture, {italian} and {paprika}. Cook for 1 minute, stirring frequently."
-        },
-        {
-          "title": "Broth",
-          "text": "Add {broth} and simmer for 3 to 4 minutes."
-        },
-        {
-          "title": "Cream",
-          "text": "Add {cream} and bring to a gentle simmer."
-        },
-        {
-          "title": "Cheese and seasoning",
-          "text": "Stir in {parmesan}, {pepper}, {salt} and {blackgarlic}."
-        },
-        {
-          "title": "Thicken",
-          "text": "Simmer gently for 3 to 5 minutes until slightly thickened."
-        },
-        {
-          "title": "Add chicken",
-          "text": "Add {chicken} and stir gently. Cook for 3 to 5 minutes until warmed through. Do not overcook, since the chicken is already fully cooked."
-        },
-        {
-          "title": "Combine",
-          "text": "Add the cooked pasta to the sauce and toss until coated. Loosen with a little of the reserved pasta water if needed."
-        },
-        {
-          "title": "Serve",
-          "text": "Serve the pasta with roasted broccoli on the side, plus extra grated parmesan and cracked black pepper if you like."
-        }
-      ]
-    }
-  ]
+  "notes": "Rotini or penne work equally well. Leftovers reheat well over gentle heat with a splash of milk or cream. Optional: add 1/4 to 1/2 tsp red pepper flakes to individual bowls for heat.",
+  "source": "Glenn"
 }

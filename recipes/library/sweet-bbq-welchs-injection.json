@@ -1,0 +1,82 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "sweet-bbq-welchs-injection",
+  "title": "Sweet BBQ Injection (Welch's Version)",
+  "description": "Fruity sweet-savory BBQ injection blending chicken broth, Welch's Zero Sugar Tropical Punch, hot honey, and BBQ rub.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "injection",
+    "bbq",
+    "hot-honey",
+    "tropical",
+    "for-poultry",
+    "for-pork",
+    "traeger"
+  ],
+  "servings": 4,
+  "servingsLabel": "1/4-cup portions",
+  "prepMin": 5,
+  "cookMin": 3,
+  "equipment": [
+    "Small saucepan",
+    "Small whisk",
+    "Meat injector"
+  ],
+  "ingredients": [
+    {
+      "id": "broth",
+      "qty": 0.75,
+      "unit": "cup",
+      "name": "low-sodium chicken broth"
+    },
+    {
+      "id": "punch",
+      "qty": 0.25,
+      "unit": "cup",
+      "name": "Welch's Zero Sugar Tropical Punch"
+    },
+    {
+      "id": "hothoney",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "hot honey"
+    },
+    {
+      "id": "bbqrub",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "BBQ rub"
+    },
+    {
+      "id": "garlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "onion",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "finely ground black pepper"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Warm and combine injection",
+      "text": "Warm {broth} and {punch} gently in a small saucepan over low heat. Whisk in {hothoney}, {bbqrub}, {garlic}, {onion}, and {pepper} until smooth."
+    },
+    {
+      "title": "Cool slightly and inject",
+      "text": "Allow to cool until warm, whisk to re-suspend spices, and inject evenly into meat before cooking."
+    }
+  ],
+  "notes": "Use finely ground BBQ rub so the injector needle flows cleanly.",
+  "source": "Glenn"
+}

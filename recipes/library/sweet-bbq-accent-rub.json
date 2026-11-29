@@ -1,0 +1,52 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "sweet-bbq-accent-rub",
+  "title": "Sweet BBQ Accent Rub",
+  "description": "Sweet and smoky finishing rub combining BBQ rub, smoked paprika, and an optional touch of brown sugar.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "rub",
+    "spice-blend",
+    "bbq",
+    "for-poultry",
+    "for-pork",
+    "traeger"
+  ],
+  "servings": 4,
+  "servingsLabel": "1-tablespoon portions",
+  "prepMin": 3,
+  "cookMin": 0,
+  "equipment": [
+    "Small bowl"
+  ],
+  "ingredients": [
+    {
+      "id": "bbqrub",
+      "qty": 3,
+      "unit": "tbsp",
+      "name": "BBQ rub"
+    },
+    {
+      "id": "paprika",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "smoked paprika"
+    },
+    {
+      "id": "brownsugar",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "brown sugar",
+      "note": "optional; omit if cooking above 325 F to prevent scorching"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Mix the rub",
+      "text": "Combine {bbqrub}, {paprika}, and {brownsugar} if using in a small bowl, breaking up any sugar lumps, and sprinkle lightly over meat."
+    }
+  ],
+  "notes": "Original card listed ingredients without fixed measurements (scaled to ~1/4 cup).",
+  "source": "Glenn"
+}

@@ -1,0 +1,51 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "cajun-accent-rub",
+  "title": "Cajun Accent Rub",
+  "description": "Simple three-ingredient Cajun seasoning blend with smoked paprika and black pepper for finishing poultry, pork, or seafood.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "rub",
+    "spice-blend",
+    "cajun",
+    "for-poultry",
+    "for-pork",
+    "traeger"
+  ],
+  "servings": 4,
+  "servingsLabel": "1-tablespoon portions",
+  "prepMin": 3,
+  "cookMin": 0,
+  "equipment": [
+    "Small bowl"
+  ],
+  "ingredients": [
+    {
+      "id": "cajun",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "Cajun seasoning"
+    },
+    {
+      "id": "paprika",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "smoked paprika"
+    },
+    {
+      "id": "pepper",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "black pepper"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Mix the rub",
+      "text": "Stir {cajun}, {paprika}, and {pepper} together in a small bowl until uniform, then sprinkle evenly over seasoned or injected meat."
+    }
+  ],
+  "notes": "Original card listed ingredients without fixed measurements (2:1:0.33 ratio scaled to ~1/4 cup).",
+  "source": "Glenn"
+}

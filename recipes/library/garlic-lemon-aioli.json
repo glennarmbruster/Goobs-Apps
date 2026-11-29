@@ -3,18 +3,23 @@
   "version": 1,
   "id": "garlic-lemon-aioli",
   "title": "Garlic-Lemon Aioli",
-  "description": "A quick mayo-based aioli with grated garlic, lemon and Dijon, made in one bowl.",
+  "description": "Quick, bright garlic and lemon mayonnaise sauce with Dijon mustard for smash patties, roasted potatoes, or fish.",
   "category": "Sauce & condiment",
   "tags": [
-    "no-cook",
+    "aioli",
+    "garlic-mayo",
+    "chilled",
+    "for-potatoes",
+    "for-chicken",
     "quick"
   ],
-  "servings": 2,
-  "servingsLabel": "servings",
+  "servings": 4,
+  "servingsLabel": "2-tablespoon portions",
   "prepMin": 5,
   "cookMin": 0,
   "equipment": [
-    "Small bowl"
+    "Small mixing bowl",
+    "Small whisk"
   ],
   "ingredients": [
     {
@@ -27,15 +32,14 @@
       "id": "garlic",
       "qty": 1,
       "unit": "clove",
-      "name": "fresh garlic",
-      "note": "small, finely grated, or 1/4 tsp garlic powder"
+      "name": "small fresh garlic clove, finely grated",
+      "note": "or 1/4 tsp granulated garlic"
     },
     {
       "id": "lemon",
       "qty": 1,
       "unit": "tsp",
-      "name": "lemon juice",
-      "note": "fresh is best"
+      "name": "fresh lemon juice"
     },
     {
       "id": "dijon",
@@ -47,66 +51,26 @@
       "id": "salt",
       "qty": 0.125,
       "unit": "tsp",
-      "name": "salt"
+      "name": "kosher salt"
     },
     {
       "id": "sugar",
       "qty": 0.125,
       "unit": "tsp",
-      "name": "sugar",
-      "note": "optional, a tiny pinch to round the acidity"
+      "name": "granulated sugar",
+      "note": "optional, to round acidity"
     }
   ],
   "steps": [
     {
-      "title": "Combine",
-      "text": "Add {mayo}, {garlic}, {lemon}, {dijon}, {salt} and optional {sugar} to a small bowl."
+      "title": "Whisk ingredients",
+      "text": "Combine {mayo}, {garlic}, {lemon}, {dijon}, {salt}, and {sugar} in a small bowl and whisk until completely smooth."
     },
     {
-      "title": "Stir",
-      "text": "Stir until smooth and fully combined."
-    },
-    {
-      "title": "Adjust",
-      "text": "Taste and adjust: more lemon for brighter, more salt if needed."
-    },
-    {
-      "title": "Chill",
-      "text": "Refrigerate for 10 to 20 minutes until serving so it thickens slightly."
+      "title": "Chill and serve",
+      "text": "Refrigerate covered for 10 to 20 minutes before serving so the flavors meld and the sauce thickens slightly."
     }
   ],
-  "notes": "Serves two generously. Pairs with Chicken Smash Patties. Estimated nutrition per serving (1/2 of recipe): 377 kcal, 0.7 g protein, 1.0 g total carbohydrate, 41.2 g fat, 0.1 g fiber, 509 mg sodium. Based on the measured ingredients; brands and optional additions can change these values.",
-  "source": "Glenn",
-  "preferredMethod": "Small bowl",
-  "methods": [
-    {
-      "label": "Mini food processor",
-      "cookMin": 15,
-      "equipment": [
-        "Mini food processor"
-      ],
-      "steps": [
-        {
-          "title": "Fit the blade",
-          "text": "Use short pulses in a mini food processor for the mixing step. Scrape down twice. For butter, start softened; for mayonnaise, pulse just until combined."
-        },
-        {
-          "title": "Combine",
-          "text": "Add {mayo}, {garlic}, {lemon}, {dijon}, {salt} and optional {sugar} to a small bowl."
-        },
-        {
-          "title": "Stir",
-          "text": "Stir until smooth and fully combined."
-        },
-        {
-          "title": "Adjust",
-          "text": "Taste and adjust: more lemon for brighter, more salt if needed."
-        },
-        {
-          "title": "Chill",
-          "text": "Refrigerate for 10 to 20 minutes until serving so it thickens slightly."
-        }
-      ]
-    }
-  ]
+  "notes": "Extracted from the Chicken Smash Patties + Crispy Roasted Potatoes document. Makes enough for two generous servings.",
+  "source": "Glenn"
 }

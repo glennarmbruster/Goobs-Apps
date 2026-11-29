@@ -1,0 +1,157 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "chicken-smash-patties-and-crispy-potatoes",
+  "title": "Chicken Smash Patties with Crispy Roasted Potatoes",
+  "description": "Crispy-edged lean ground chicken smash patties cooked in cast iron alongside parboiled and roasted Yukon Gold potatoes.",
+  "category": "Main dish",
+  "tags": [
+    "ground-chicken",
+    "cast-iron",
+    "weeknight",
+    "mild"
+  ],
+  "servings": 3,
+  "servingsLabel": "servings",
+  "prepMin": 15,
+  "cookMin": 40,
+  "equipment": [
+    "Medium saucepan",
+    "Sheet pan",
+    "12-inch cast iron skillet",
+    "Anova Precision Oven or Samsung oven"
+  ],
+  "ingredients": [
+    {
+      "id": "potatoes",
+      "qty": 1.5,
+      "qtyMax": 2,
+      "unit": "lb",
+      "name": "Yukon Gold, red, or baby potatoes, cut into 1-inch chunks",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "potatooil",
+      "qty": 2,
+      "qtyMax": 3,
+      "unit": "tbsp",
+      "name": "olive oil",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "potatosalt",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "kosher salt",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "potatopepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "black pepper",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "potatogarlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "paprika",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "paprika",
+      "note": "optional",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "cornstarch",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "cornstarch",
+      "note": "optional for extra crisp",
+      "group": "Crispy Roasted Potatoes"
+    },
+    {
+      "id": "chicken",
+      "qty": 1,
+      "unit": "lb",
+      "name": "lean ground chicken",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "salt",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "kosher salt",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "black pepper",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "garlicpowder",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "onionpowder",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "worcestershire",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "Worcestershire sauce",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "breadcrumbs",
+      "qty": 1,
+      "qtyMax": 2,
+      "unit": "tbsp",
+      "name": "breadcrumbs",
+      "note": "optional for structure",
+      "group": "Chicken Smash Patties"
+    },
+    {
+      "id": "skilletoil",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "olive oil",
+      "group": "Chicken Smash Patties"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Parboil the potatoes",
+      "text": "Place {potatoes} in cold salted water, bring to a boil, and cook 7 to 10 minutes until just barely tender. Drain well and let steam dry for 1 to 2 minutes."
+    },
+    {
+      "title": "Season and roast potatoes",
+      "text": "Toss warm potatoes with {potatooil}, {potatosalt}, {potatopepper}, {potatogarlic}, {paprika}, and {cornstarch}. Spread on a metal sheet pan without crowding and roast at 425 degrees F for 35 to 40 minutes, flipping once halfway through."
+    },
+    {
+      "title": "Form chicken balls",
+      "text": "Gently combine {chicken}, {salt}, {pepper}, {garlicpowder}, {onionpowder}, {worcestershire}, and {breadcrumbs} if using. Form 6 loose balls without packing tightly."
+    },
+    {
+      "title": "Smash and sear patties",
+      "text": "Heat {skilletoil} in a cast iron skillet over medium-high heat. Place chicken balls in the pan, smash each flat with a spatula to 1/4 to 1/3 inch thick, and cook 4 to 5 minutes until edges crisp. Flip and cook 3 to 4 minutes more until cooked through, then serve alongside the crispy potatoes."
+    }
+  ],
+  "notes": "Pair with Garlic-Lemon Aioli for dipping. Timeline for 5:40 PM plate: 4:40 parboil potatoes, 4:55 season, 5:00 roast at 425 F, 5:10 mix chicken, 5:20 smash and cook patties, 5:30 flip patties, 5:35 finish potatoes, 5:40 plate.",
+  "source": "Glenn"
+}

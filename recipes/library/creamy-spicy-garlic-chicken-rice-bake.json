@@ -2,193 +2,128 @@
   "format": "goobs-recipe",
   "version": 1,
   "id": "creamy-spicy-garlic-chicken-rice-bake",
-  "title": "Creamy Spicy Garlic Chicken, Rice and Broccoli Bake",
-  "description": "A hands-off oven bake of chicken, rice, broth and half-and-half, finished with parmesan and broccoli added late so it stays tender.",
+  "title": "Creamy Spicy Garlic Chicken, Rice, and Broccoli Bake",
+  "description": "Hands-off oven bake of bite-size chicken breast, rice, chicken broth, half-and-half, and Parmesan with late-added broccoli so florets stay tender.",
   "category": "Main dish",
   "tags": [
-    "make-ahead",
-    "leftovers",
-    "one-pan"
+    "chicken-breast",
+    "rice",
+    "leftover-friendly",
+    "cream-sauce",
+    "mild"
   ],
-  "servings": 6,
+  "servings": 5,
   "servingsLabel": "servings",
-  "prepMin": 15,
-  "cookMin": 45,
+  "prepMin": 10,
+  "cookMin": 40,
   "equipment": [
-    "Large baking dish",
-    "Foil"
+    "Large baking dish with foil",
+    "Anova Precision Oven or Samsung oven"
   ],
   "ingredients": [
     {
       "id": "chicken",
       "qty": 4,
-      "name": "large boneless skinless chicken breasts",
-      "note": "cut into bite-size pieces",
-      "group": "Protein and Base"
+      "name": "large boneless skinless chicken breasts, cut into bite-size pieces",
+      "group": "Protein & Base"
     },
     {
       "id": "rice",
       "qty": 2.5,
       "unit": "cup",
-      "name": "white or jasmine rice",
-      "note": "dry",
-      "group": "Protein and Base"
+      "name": "dry white or jasmine rice",
+      "group": "Protein & Base"
     },
     {
       "id": "broth",
       "qty": 5,
       "unit": "cup",
-      "name": "chicken broth",
-      "group": "Liquids"
+      "name": "low-sodium chicken broth",
+      "group": "Liquids & Flavor"
     },
     {
-      "id": "halfhalf",
+      "id": "halfandhalf",
       "qty": 2.5,
       "unit": "cup",
       "name": "half-and-half",
-      "group": "Liquids"
+      "group": "Liquids & Flavor"
     },
     {
       "id": "chilioil",
       "qty": 4,
       "unit": "tbsp",
       "name": "chili-infused olive oil",
-      "group": "Flavor"
+      "group": "Liquids & Flavor"
     },
     {
       "id": "garlicpowder",
       "qty": 4,
       "unit": "tsp",
-      "name": "garlic powder",
-      "group": "Flavor"
+      "name": "granulated garlic",
+      "group": "Liquids & Flavor"
     },
     {
       "id": "paprika",
       "qty": 3,
       "unit": "tsp",
       "name": "paprika",
-      "group": "Flavor"
+      "group": "Liquids & Flavor"
     },
     {
       "id": "cayenne",
       "qty": 1.25,
       "unit": "tsp",
-      "name": "cayenne",
-      "note": "medium heat",
-      "group": "Flavor"
+      "name": "cayenne pepper",
+      "group": "Liquids & Flavor"
     },
     {
       "id": "salt",
+      "unit": "pinch",
       "name": "kosher salt",
       "note": "to taste",
-      "group": "Flavor"
+      "group": "Liquids & Flavor"
     },
     {
       "id": "pepper",
+      "unit": "pinch",
       "name": "black pepper",
       "note": "to taste",
-      "group": "Flavor"
+      "group": "Liquids & Flavor"
     },
     {
       "id": "broccoli",
       "qty": 3,
       "qtyMax": 4,
       "unit": "cup",
-      "name": "fresh broccoli florets",
-      "note": "Cut into small even florets and add near the end to keep crisp-tender.",
-      "group": "Finish"
+      "name": "frozen broccoli florets",
+      "group": "Veggie & Finish"
     },
     {
       "id": "parmesan",
       "qty": 1.33,
       "unit": "cup",
-      "name": "grated parmesan",
-      "group": "Finish"
+      "name": "grated Parmesan cheese",
+      "group": "Veggie & Finish"
     }
   ],
   "steps": [
     {
-      "title": "Preheat",
-      "text": "Preheat the oven to 375°F."
-    },
-    {
-      "title": "Combine",
-      "text": "In a large baking dish, combine {chicken}, {rice}, {broth}, {halfhalf}, {chilioil}, {garlicpowder}, {paprika}, {cayenne}, {salt} and {pepper}."
-    },
-    {
-      "title": "Mix",
-      "text": "Mix well so the rice is fully submerged in the liquid."
-    },
-    {
-      "title": "Cover",
-      "text": "Cover the dish tightly with foil."
+      "title": "Preheat and assemble bake",
+      "text": "Preheat oven to 375 degrees F. In a large baking dish, mix {chicken}, {rice}, {broth}, {halfandhalf}, {chilioil}, {garlicpowder}, {paprika}, {cayenne}, {salt}, and {pepper} so the rice is fully submerged."
     },
     {
       "title": "Bake covered",
-      "text": "Bake for 30 minutes."
+      "text": "Cover the baking dish tightly with foil and bake at 375 degrees F for 30 minutes."
     },
     {
-      "title": "Add finish",
-      "text": "Remove the foil. Stir in {parmesan} and {broccoli} gently to distribute."
+      "title": "Stir in Parmesan and broccoli",
+      "text": "Remove foil, stir in {parmesan}, and gently fold in {broccoli} so the florets distribute evenly without overcooking."
     },
     {
-      "title": "Bake uncovered",
-      "text": "Bake uncovered 5–10 minutes until the sauce bubbles, the broccoli is crisp-tender and the chicken reaches 165°F in the center."
-    },
-    {
-      "title": "Rest",
-      "text": "Rest for 2 to 3 minutes, then serve."
+      "title": "Finish uncovered and rest",
+      "text": "Bake uncovered for 5 to 10 minutes until creamy, thickened, and bubbling. Rest 2 to 3 minutes before serving, adding extra chili crisp or hot sauce to individual bowls."
     }
   ],
-  "notes": "Keep the base mild; add heat to your own bowl with chili crisp, cayenne, Valentina or sriracha. Timeline for a 5:35 to 5:40 PM dinner: 4:40 prep, 4:45 preheat, 4:50 assemble, 4:55 into the oven covered, 5:25 uncover and add parmesan and broccoli, 5:35 pull, stir and rest. Estimated nutrition per serving (1/6 of recipe): 846 kcal, 60.0 g protein, 75.9 g total carbohydrate, 31.8 g fat, 3.0 g fiber, 1312 mg sodium. Based on the measured ingredients; brands and optional additions can change these values.",
-  "source": "Glenn",
-  "preferredMethod": "Large baking dish",
-  "methods": [
-    {
-      "label": "Anova Precision Oven Gen 1",
-      "cookMin": 45,
-      "equipment": [
-        "Anova Precision Oven Gen 1",
-        "Foil"
-      ],
-      "steps": [
-        {
-          "title": "Set the APO",
-          "text": "Install the bottom drip pan. Preheat to 375°F on convection, Sous Vide OFF, rear element only, 0% steam, probe off. Use the same size pan as the preferred recipe. Start checking 3–5 minutes before the listed oven time."
-        },
-        {
-          "title": "Preheat",
-          "text": "Preheat the oven to 375°F."
-        },
-        {
-          "title": "Combine",
-          "text": "In a large baking dish, combine {chicken}, {rice}, {broth}, {halfhalf}, {chilioil}, {garlicpowder}, {paprika}, {cayenne}, {salt} and {pepper}."
-        },
-        {
-          "title": "Mix",
-          "text": "Mix well so the rice is fully submerged in the liquid."
-        },
-        {
-          "title": "Cover",
-          "text": "Cover the dish tightly with foil."
-        },
-        {
-          "title": "Bake covered",
-          "text": "Bake for 30 minutes."
-        },
-        {
-          "title": "Add finish",
-          "text": "Remove the foil. Stir in {parmesan} and {broccoli} gently to distribute."
-        },
-        {
-          "title": "Bake uncovered",
-          "text": "Bake uncovered 5–10 minutes until the sauce bubbles, the broccoli is crisp-tender and the chicken reaches 165°F in the center."
-        },
-        {
-          "title": "Rest",
-          "text": "Rest for 2 to 3 minutes, then serve."
-        }
-      ]
-    }
-  ]
+  "notes": "Timeline for 5:40 PM plate: 4:40 prep, 4:45 preheat oven, 4:50 assemble and cover, 4:55 bake covered 30 minutes, 5:25 uncover, add Parmesan and broccoli, bake 5 to 10 minutes, 5:35 rest 2 to 3 minutes.",
+  "source": "Glenn"
 }

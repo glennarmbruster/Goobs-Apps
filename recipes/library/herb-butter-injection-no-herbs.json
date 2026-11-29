@@ -1,0 +1,81 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "herb-butter-injection-no-herbs",
+  "title": "Herb-Butter Injection (No Herbs)",
+  "description": "Smooth, clog-free melted butter and chicken broth injection seasoned with garlic, onion, black pepper, and BBQ rub.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "injection",
+    "butter-injection",
+    "for-poultry",
+    "traeger",
+    "apo"
+  ],
+  "servings": 4,
+  "servingsLabel": "1/4-cup portions",
+  "prepMin": 5,
+  "cookMin": 3,
+  "equipment": [
+    "Small saucepan",
+    "Small whisk",
+    "Meat injector"
+  ],
+  "ingredients": [
+    {
+      "id": "broth",
+      "qty": 1,
+      "unit": "cup",
+      "name": "low-sodium chicken broth"
+    },
+    {
+      "id": "butter",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "unsalted butter, melted"
+    },
+    {
+      "id": "garlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "onion",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "finely ground black pepper"
+    },
+    {
+      "id": "bbqrub",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "BBQ rub"
+    },
+    {
+      "id": "italian",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "Italian seasoning",
+      "note": "optional; strain if using coarse herbs"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Warm and whisk injection",
+      "text": "Warm {broth} and {butter} gently in a small saucepan over low heat. Whisk in {garlic}, {onion}, {pepper}, {bbqrub}, and {italian} if using until completely blended."
+    },
+    {
+      "title": "Cool slightly and inject",
+      "text": "Let cool until warm, whisk again (straining first if using Italian seasoning), and inject evenly into meat."
+    }
+  ],
+  "notes": "No-herb base passes straight through the injector needle without straining.",
+  "source": "Glenn"
+}

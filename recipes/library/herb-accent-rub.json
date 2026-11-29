@@ -1,0 +1,59 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "herb-accent-rub",
+  "title": "Herb Accent Rub",
+  "description": "Savory garlic and black pepper accent rub with optional thyme and rosemary for roasted or smoked poultry.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "rub",
+    "spice-blend",
+    "herb",
+    "for-poultry",
+    "traeger",
+    "apo"
+  ],
+  "servings": 4,
+  "servingsLabel": "1-tablespoon portions",
+  "prepMin": 3,
+  "cookMin": 0,
+  "equipment": [
+    "Small bowl"
+  ],
+  "ingredients": [
+    {
+      "id": "garlic",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "pepper",
+      "qty": 1,
+      "unit": "tbsp",
+      "name": "black pepper"
+    },
+    {
+      "id": "thyme",
+      "qty": 1.5,
+      "unit": "tsp",
+      "name": "dried thyme",
+      "note": "optional"
+    },
+    {
+      "id": "rosemary",
+      "qty": 1.5,
+      "unit": "tsp",
+      "name": "dried rosemary, crushed",
+      "note": "optional"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Mix the rub",
+      "text": "Combine {garlic}, {pepper}, {thyme}, and {rosemary} in a small bowl until evenly mixed, then dust over poultry or roasts."
+    }
+  ],
+  "notes": "Original card listed ingredients without fixed measurements (scaled to ~1/4 cup).",
+  "source": "Glenn"
+}

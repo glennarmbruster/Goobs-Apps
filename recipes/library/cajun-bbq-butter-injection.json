@@ -1,0 +1,88 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "cajun-bbq-butter-injection",
+  "title": "Cajun-BBQ Butter Injection",
+  "description": "Savory melted butter and chicken broth injection seasoned with Cajun spice, smoked paprika, garlic, and onion.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "injection",
+    "cajun",
+    "bbq",
+    "for-poultry",
+    "for-pork",
+    "traeger"
+  ],
+  "servings": 4,
+  "servingsLabel": "1/4-cup portions",
+  "prepMin": 5,
+  "cookMin": 3,
+  "equipment": [
+    "Small saucepan",
+    "Small whisk",
+    "Meat injector"
+  ],
+  "ingredients": [
+    {
+      "id": "broth",
+      "qty": 1,
+      "unit": "cup",
+      "name": "low-sodium chicken broth"
+    },
+    {
+      "id": "butter",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "unsalted butter, melted"
+    },
+    {
+      "id": "cajun",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "Cajun seasoning"
+    },
+    {
+      "id": "paprika",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "smoked paprika"
+    },
+    {
+      "id": "garlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "onion",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.25,
+      "unit": "tsp",
+      "name": "finely ground black pepper"
+    },
+    {
+      "id": "cayenne",
+      "qty": 1,
+      "unit": "pinch",
+      "name": "cayenne pepper",
+      "note": "optional"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Warm and whisk injection",
+      "text": "Warm {broth} and {butter} gently in a small saucepan over low heat until smooth, then whisk in {cajun}, {paprika}, {garlic}, {onion}, {pepper}, and {cayenne} if using until evenly dispersed."
+    },
+    {
+      "title": "Cool slightly and inject",
+      "text": "Let the mixture cool until warm rather than hot, whisk again so spices stay suspended, and inject evenly into meat before smoking or roasting."
+    }
+  ],
+  "notes": "Use finely ground spices so they pass smoothly through the injector needle without clogging.",
+  "source": "Glenn"
+}

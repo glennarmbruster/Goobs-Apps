@@ -1,0 +1,87 @@
+{
+  "format": "goobs-recipe",
+  "version": 1,
+  "id": "herb-butter-injection-with-herbs",
+  "title": "Herb-Butter Injection (With Herbs)",
+  "description": "Classic savory chicken broth and melted butter injection infused with thyme, rosemary, garlic, onion, and a touch of BBQ rub.",
+  "category": "Sauce & condiment",
+  "tags": [
+    "injection",
+    "herb-butter",
+    "for-poultry",
+    "traeger",
+    "apo"
+  ],
+  "servings": 4,
+  "servingsLabel": "1/4-cup portions",
+  "prepMin": 5,
+  "cookMin": 3,
+  "equipment": [
+    "Small saucepan",
+    "Small whisk",
+    "Fine-mesh sieve",
+    "Meat injector"
+  ],
+  "ingredients": [
+    {
+      "id": "broth",
+      "qty": 1,
+      "unit": "cup",
+      "name": "low-sodium chicken broth"
+    },
+    {
+      "id": "butter",
+      "qty": 2,
+      "unit": "tbsp",
+      "name": "unsalted butter, melted"
+    },
+    {
+      "id": "thyme",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "dried thyme"
+    },
+    {
+      "id": "rosemary",
+      "qty": 1,
+      "unit": "tsp",
+      "name": "dried rosemary"
+    },
+    {
+      "id": "garlic",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated garlic"
+    },
+    {
+      "id": "onion",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "granulated onion"
+    },
+    {
+      "id": "pepper",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "finely ground black pepper"
+    },
+    {
+      "id": "bbqrub",
+      "qty": 0.5,
+      "unit": "tsp",
+      "name": "BBQ rub"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Simmer and infuse herbs",
+      "text": "Warm {broth} and {butter} in a small saucepan over low heat. Whisk in {thyme}, {rosemary}, {garlic}, {onion}, {pepper}, and {bbqrub}, then steep 3 to 5 minutes."
+    },
+    {
+      "title": "Strain, cool, and inject",
+      "text": "Strain through a fine-mesh sieve so dried herb leaves do not clog the injector needle, let cool until warm, and inject evenly into meat."
+    }
+  ],
+  "notes": "Straining out the dried thyme and rosemary after steeping keeps the flavor while preventing clogged injector needles.",
+  "source": "Glenn"
+}
